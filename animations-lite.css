@@ -1,0 +1,553 @@
+/* ==========================================================================
+   SPHERE — Animations Lite v2.0
+   Подключить ПОСЛЕ main-old.css
+
+   Зависимости JS: только GSAP core (~27 KB gzip)
+   Без: Lenis, ScrollTrigger
+   Итого бандл: ~30 KB gzip vs ~53 KB в v1
+   ========================================================================== */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SMOOTH SCROLL + OVERFLOW FIX
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  /*
+    НЕ ставим overflow-x: hidden на html — это убивает основной
+    scroll-контейнер браузера и колёсико мыши перестаёт работать.
+  */
+}
+
+body {
+  /*
+    overflow-x: hidden только на body — body НЕ является главным
+    scroll-контейнером, поэтому вертикальный скролл не пострадает.
+  */
+  overflow-x: hidden;
+}
+
+/*
+  Обрезаем x-выход ТОЛЬКО у прямых контейнеров анимируемых элементов.
+  НЕ вешаем overflow: hidden на .contacts целиком: секция занимает 100vh,
+  overflow: hidden на ней передаёт управление скроллом внутрь iframe/секции,
+  из-за чего колёсико мыши перестаёт скроллить страницу в этой зоне.
+*/
+.contacts__info,
+.contacts__map {
+  overflow: hidden;
+}
+
+.work__timeline {
+  overflow: visible;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CUSTOM CURSOR
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.c-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.c-cursor__dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.c-cursor__ring {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(255,190,73,.55);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  box-shadow:
+      0 0 20px rgba(255,190,73,.25);
+}
+
+body.js-ready {
+  cursor: none;
+}
+
+body.js-ready a,
+body.js-ready button {
+  cursor: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   FLOATING PARTICLES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TIMELINE LINE (DOM-элемент вместо ::before)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.work__timeline::before {
+  display: none; /* заменяем реальным элементом для GSAP */
+}
+
+.c-timeline-line {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 2px;
+  height: 83%;
+  background-color: var(--color-divider);
+  transform-origin: top center;
+  transform: scaleY(0); /* начальное состояние — линия свёрнута */
+  pointer-events: none;
+}
+
+@media (max-width: 992px) { .c-timeline-line { left: 44px; } }
+@media (max-width: 576px) { .c-timeline-line { left: 35px; } }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HERO — INITIAL STATES (применяются только когда JS готов)
+   Предотвращают FOUC: если JS не загрузится — элементы остаются видимыми
+   ───────────────────────────────────────────────────────────────────────────── */
+
+body.js-ready .hero__nav-link,
+body.js-ready .hero__logo,
+body.js-ready .hero__subtitle,
+body.js-ready .hero__button,
+body.js-ready .hero__arrow {
+  opacity: 0;
+}
+
+body.js-ready .cfg-result__btn.hero__button,
+body.js-ready .cfg-result__btn {
+  opacity: 1 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   WORD SPLIT — CSS-анимации для заголовков секций
+   JS устанавливает --i на каждый .word, CSS считает задержку
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+/* Начальное состояние слова — скрыто */
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(115%);
+  transition:
+      opacity  0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 0.07s);
+}
+
+/* Когда родитель получает .is-visible — слова «вылетают» */
+.is-visible .word {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SERVICES — reveal карточек
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Подзаголовок секции */
+.services__subtitle {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+      opacity  0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.services__header.is-visible .services__subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Карточки: 3D появление с rotateX */
+.service-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transform-origin: top center;
+  transition:
+      opacity  0.95s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 0.13s + 0.45s);
+}
+
+.services__grid.is-visible .service-card {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ABOUT — cinematic editorial reveal
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.about__visual {
+  opacity: 0;
+  transform: translateY(44px) scale(0.97);
+  transition:
+      opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.25s,
+      transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.about__visual.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.about__metric {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.72s);
+}
+
+.about__visual.is-visible .about__metric {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about__text {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+      opacity  1s cubic-bezier(0.16, 1, 0.3, 1) 0.85s,
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.85s;
+}
+
+.about__content.is-visible .about__text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   advantages — stagger карточек
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.advantages__spine {
+
+  transform:
+      translateX(-50%) scaleY(0);
+
+  transition:
+      transform 1.6s cubic-bezier(.16,1,.3,1);
+
+}
+
+
+.advantages__spine.is-visible {
+
+  transform:
+      translateX(-50%) scaleY(1);
+
+}
+
+.advantages__layer {
+
+  opacity:0;
+
+  transform: translateY(45px);
+
+  transition:
+      opacity 1.25s var(--ease-smooth),
+      transform 1.25s var(--ease-smooth);
+
+  transition-delay:  calc(var(--i, 0) * .25s);
+
+}
+
+.advantages__layer.is-visible {
+
+  opacity:1;
+
+  transform:
+      translateY(0);
+
+}
+.advantages__spine::before {
+
+  transform-origin:top;
+
+  transform:
+      translateX(-50%)
+      scaleY(0);
+
+  transition:
+      transform 1.2s cubic-bezier(.16,1,.3,1);
+
+}
+
+
+.advantages__spine.is-visible::before {
+
+  transform:
+      translateX(-50%)
+      scaleY(1);
+
+}
+
+.advantages__spine.is-visible {
+
+  transform:
+      translateX(-50%)
+      scaleY(1);
+
+}
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     WORK — элементы таймлайна
+     ───────────────────────────────────────────────────────────────────────────── */
+
+.work__step {
+  opacity: 0;
+  transform: translateX(-35px);
+
+  transition:
+      opacity .9s var(--ease-smooth),
+      transform .9s var(--ease-smooth);
+
+  transition-delay:
+      calc(var(--i, 0) * .12s);
+}
+
+
+
+.work__step.is-visible {
+  opacity:1;
+  transform:translateX(0);
+}
+
+.work__step:nth-child(even) {
+  transform: translateX(35px);
+}
+
+.work__step:nth-child(even).is-visible {
+  transform: translateX(0);
+}
+.work__step .work__index {
+  opacity: 0;
+  transform: scale(.9);
+
+  transition:
+      opacity .7s ease,
+      transform .7s cubic-bezier(.34,1.56,.64,1);
+
+  transition-delay:
+      calc(var(--i,0) * .12s + .35s);
+}
+.work__step.is-visible .work__index {
+  opacity:1;
+  transform:scale(1);
+}
+/* Карточки 3D tilt */
+.service-card,
+.pricing-card {
+  transform-style: preserve-3d;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTACTS — reveal
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.contacts__link,
+.contacts__address {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+      opacity  0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contacts__link:nth-child(1) { transition-delay: 0.38s; }
+.contacts__link:nth-child(2) { transition-delay: 0.5s;  }
+.contacts__address            { transition-delay: 0.62s; }
+
+.contacts__info.is-visible .contacts__link,
+.contacts__info.is-visible .contacts__address {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.contacts__social {
+  opacity: 0;
+  transform: scale(0);
+  transition:
+      opacity  0.5s ease,
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i, 0) * 0.08s + 0.72s);
+}
+
+.contacts__info.is-visible .contacts__social {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.contacts__map {
+  opacity: 0;
+  transform:
+      translate3d(44px,-40px,0);
+  transition:
+      opacity  1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.18s,
+      transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+
+}
+
+.contacts.is-visible .contacts__map {
+  opacity: 1;
+  transform:
+      translate3d(0,-40px,0);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SECTION FADE — мягкий проявление при входе в viewport
+   ───────────────────────────────────────────────────────────────────────────── */
+
+section:not(.hero) {
+  opacity: .85;
+  transition: opacity 0.9s ease;
+}
+
+section:not(.hero).is-visible {
+  opacity: 1;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   REDUCED MOTION — уважаем системные предпочтения
+   ───────────────────────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────
+   CONFIGURATOR — calm reveal
+   ───────────────────────────────── */
+
+
+.configurator__header {
+  opacity: 0;
+  transform: translateY(35px);
+
+  transition:
+      opacity 1.7s var(--ease-smooth),
+      transform 1.7s var(--ease-smooth);
+}
+
+.configurator__stage {
+  opacity: 0;
+  transform: translateY(55px) scale(.97);
+
+  transition:
+      opacity 2.2s var(--ease-smooth) 1.35s,
+      transform 2.2s var(--ease-smooth) 1.35s;
+}
+/* важно: ждём is-visible у родителя */
+
+.configurator.is-visible .configurator__header,
+.configurator.is-visible .configurator__stage {
+
+  opacity: 1;
+  transform: translateY(0) scale(1);
+
+}
+
+
+.configurator__option {
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+      opacity .8s var(--ease-smooth),
+      transform .8s var(--ease-smooth);
+}
+
+
+.configurator.is-visible .configurator__option {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.configurator.is-visible
+.configurator__option:nth-child(1) {
+  transition-delay: 1.55s;
+}
+
+
+.configurator.is-visible
+.configurator__option:nth-child(2) {
+  transition-delay: 1.7s;
+}
+
+
+.configurator.is-visible
+.configurator__option:nth-child(3) {
+  transition-delay: 1.85s;
+}
+
+
+.configurator.is-visible
+.configurator__option:nth-child(4) {
+  transition-delay: 2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Сбрасываем состояния, которые GSAP мог скрыть */
+  body.js-ready .hero__nav-link,
+  body.js-ready .hero__logo,
+  body.js-ready .hero__subtitle,
+  body.js-ready .hero__button,
+  body.js-ready .hero__arrow,
+  .word,
+  .service-card,
+  .pricing-card,
+  .pricing__title,
+  .pricing__subtitle,
+  .about__visual,
+  .about__metric,
+  .about__text,
+  .contacts__link,
+  .contacts__address,
+  .contacts__social,
+  .contacts__map,
+  section:not(.hero) {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+
+  .c-cursor{ display: none !important; }
+
+  html { scroll-behavior: auto; }
+}

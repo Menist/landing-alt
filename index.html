@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>site2u.by — создание сайтов и лендингов для бизнеса в Беларуси</title>
+  <meta name="description"
+        content="Создаём лендинги, сайты-визитки и сайты услуг для малого бизнеса в Беларуси. Подготовка к поиску, CMS без разработчика, удобное управление. Веб-направление IMC Computers.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <link rel="preload"
+        as="style"
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+
+  <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="animations-lite.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="animations-lite.js"></script>
+</head>
+<body>
+
+<!-- ==========================================================================
+     HERO
+     ========================================================================== -->
+<section class="hero" id="top">
+
+  <div class="hero__overlay"></div>
+
+  <div class="hero__container">
+
+    <nav class="hero__header" aria-label="Основная навигация">
+
+      <ul class="hero__nav hero__nav--left">
+        <li class="hero__nav-item">
+          <a href="#services" class="hero__nav-link">Услуги</a>
+        </li>
+        <li class="hero__nav-item">
+          <a href="#about" class="hero__nav-link">О нас</a>
+        </li>
+        <li class="hero__nav-item">
+          <a href="#advantages" class="hero__nav-link">Преимущества</a>
+        </li>
+      </ul>
+
+      <a href="#top" class="hero__logo" aria-label="SITE2U, перейти к началу страницы">
+        SITE2U
+      </a>
+
+      <ul class="hero__nav hero__nav--right">
+        <li class="hero__nav-item">
+          <a href="#how" class="hero__nav-link">Как мы работаем</a>
+        </li>
+        <li class="hero__nav-item">
+          <a href="#contacts" class="hero__nav-link">Контакты</a>
+        </li>
+      </ul>
+
+    </nav>
+
+    <div class="hero__content">
+
+      <div class="hero__copy">
+
+        <h1 class="hero__title">
+          Сайты для малого бизнеса в Беларуси — создание лендингов и сайтов услуг
+        </h1>
+
+        <p class="hero__subtitle">
+          Разрабатываем сайты с понятной структурой, вниманием к деталям и технической готовностью к дальнейшему развитию и продвижению.
+        </p>
+
+        <div class="hero__actions">
+
+          <a href="#contacts" class="hero__button">
+            Обсудить проект
+          </a>
+
+          <a href="#advantages" class="hero__secondary">
+            Подробнее
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero__spotlight" aria-hidden="true">
+
+        <div class="hero__spotlight-panel hero__spotlight-panel--primary">
+
+          <p class="hero__spotlight-title">
+            Сайт, который помогает получать обращения и укреплять доверие к бизнесу.
+          </p>
+
+          <div class="hero__spotlight-lines">
+            <span class="hero__spotlight-line hero__spotlight-line--strong"></span>
+            <span class="hero__spotlight-line"></span>
+          </div>
+
+        </div>
+
+
+        <ul class="hero__meta" aria-label="Преимущества запуска">
+
+          <li class="hero__meta-item hero__meta-item--offset">
+
+    <span class="hero__meta-value">
+      Индивидуальный подход
+    </span>
+
+            <span class="hero__meta-label">
+      разработка под задачи бизнеса без шаблонных решений
+    </span>
+
+          </li>
+
+          <li class="hero__meta-item">
+
+    <span class="hero__meta-value">
+      SEO-готовность
+    </span>
+
+            <span class="hero__meta-label">
+      техническая база для дальнейшего продвижения
+    </span>
+
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+    <a href="#services" class="hero__arrow" aria-label="Перейти к услугам">
+      <span class="hero__arrow-icon"></span>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ==========================================================================
+     SERVICES — Наши услуги
+     ========================================================================== -->
+<section class="services section--padded" id="services">
+  <div class="services__container">
+    <div class="services__shell">
+      <div class="services__header">
+        <h2 class="services__title">Наши услуги</h2>
+        <p class="services__subtitle">
+          Делаем сайты для бизнеса — с вниманием к деталям и адаптивом под мобильные устройства и браузеры
+        </p>
+      </div>
+
+      <div class="services__grid">
+
+        <article class="service-card">
+          <div class="service-card__icon">
+            <svg width="100" height="100" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="8" width="56" height="48" rx="4" stroke="#ffbe49" stroke-width="2.5" fill="none"/>
+              <line x1="4" y1="20" x2="60" y2="20" stroke="#ffbe49" stroke-width="2"/>
+              <rect x="12" y="28" width="16" height="20" rx="2" stroke="#ffbe49" stroke-width="2" fill="none"/>
+              <line x1="36" y1="28" x2="52" y2="28" stroke="#ffbe49" stroke-width="2"/>
+              <line x1="36" y1="36" x2="52" y2="36" stroke="#ffbe49" stroke-width="2"/>
+              <line x1="36" y1="44" x2="46" y2="44" stroke="#ffbe49" stroke-width="2"/>
+              <circle cx="12" cy="14" r="2" fill="#ffbe49"/>
+              <circle cx="20" cy="14" r="2" fill="#ffbe49"/>
+              <circle cx="28" cy="14" r="2" fill="#ffbe49"/>
+            </svg>
+          </div>
+
+          <div class="service-card__body">
+            <h3 class="service-card__title">Лендинг</h3>
+            <p class="service-card__for"><span class="service-card__label">Подходит для:</span> кафе, салонов, мероприятий и промо-страниц</p>
+          </div>
+
+          <ul class="service-card__list">
+            <li>Адаптивный дизайн под все устройства</li>
+            <li>Оптимизация загрузки страницы</li>
+            <li>Форма заявки или кнопка в мессенджер</li>
+            <li>Настройка целей — чтобы видеть, сколько людей оставляют заявки</li>
+          </ul>
+
+          <div class="service-card__footer">
+            <p class="service-card__term">Срок зависит от объёма и макета</p>
+
+            <a href="#configurator" class="service-card__btn">Обсудить лендинг</a>
+          </div>
+
+          <p class="service-card__design-note">
+            Работаем с вашим макетом или разработаем дизайн с нуля
+          </p>
+        </article>
+
+        <article class="service-card  service-card--primary">
+          <div class="service-card__icon ">
+            <svg width="100" height="100" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="10" width="56" height="36" rx="4" stroke="#ffbe49" stroke-width="2.5" fill="none"/>
+              <line x1="24" y1="46" x2="40" y2="46" stroke="#ffbe49" stroke-width="2.5"/>
+              <line x1="32" y1="46" x2="32" y2="54" stroke="#ffbe49" stroke-width="2.5"/>
+              <line x1="22" y1="54" x2="42" y2="54" stroke="#ffbe49" stroke-width="2.5"/>
+              <line x1="4" y1="38" x2="60" y2="38" stroke="#ffbe49" stroke-width="2"/>
+              <circle cx="32" cy="24" r="8" stroke="#ffbe49" stroke-width="2" fill="none"/>
+              <line x1="32" y1="18" x2="32" y2="30" stroke="#ffbe49" stroke-width="1.5"/>
+              <line x1="26" y1="24" x2="38" y2="24" stroke="#ffbe49" stroke-width="1.5"/>
+            </svg>
+
+          </div>
+
+          <div class="service-card__body">
+            <h3 class="service-card__title">Корпоративный сайт</h3>
+            <p class="service-card__for"><span class="service-card__label">Подходит для:</span> клиник, студий, агентств
+            </p>
+          </div>
+
+          <ul class="service-card__list">
+            <li>Несколько страниц: о нас, услуги, контакты</li>
+            <li>CMS — меняете тексты и фото самостоятельно</li>
+            <li>Google Analytics и Яндекс.Метрика</li>
+            <li>Настройка целей — отслеживание действий клиентов</li>
+          </ul>
+
+          <div class="service-card__footer">
+            <p class="service-card__term">Срок обсуждается индивидуально</p>
+            <a href="#configurator" class="service-card__btn">Обсудить сайт</a>
+          </div>
+
+          <p class="service-card__design-note">
+            Работаем с вашим макетом или разработаем дизайн с нуля
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABOUT — editorial manifesto
+════════════════════════════════════════════════════════════ -->
+<section class="about section--padded" id="about">
+  <div class="about__container">
+
+    <header class="about__header">
+      <h2 class="about__title">Делаем сайты для бизнеса — с теплом и вниманием.</h2>
+    </header>
+
+    <div class="about__stage">
+      <div class="about__visual" aria-label="Ключевые показатели компании">
+        <div class="about__light-field" aria-hidden="true">
+          <span class="about__beam about__beam--one"></span>
+          <span class="about__beam about__beam--two"></span>
+          <span class="about__plane about__plane--back"></span>
+          <span class="about__plane about__plane--front"></span>
+          <span class="about__core">site2u.by</span>
+        </div>
+
+        <div class="about__metric about__metric--year">
+          <strong class="about__metric-value">2001</strong>
+          <span class="about__metric-label">год основания IMC Computers</span>
+        </div>
+        <div class="about__metric about__metric--market">
+          <strong class="about__metric-value">24+</strong>
+          <span class="about__metric-label">года на рынке Беларуси</span>
+        </div>
+        <div class="about__metric about__metric--directions">
+          <strong class="about__metric-value">3</strong>
+          <span class="about__metric-label">направления внутри компании</span>
+        </div>
+        <div class="about__metric about__metric--focus">
+          <strong class="about__metric-value">B2B</strong>
+          <span class="about__metric-label">фокус на бизнес-клиентов</span>
+        </div>
+      </div>
+
+      <div class="about__content">
+        <div class="about__text">
+          <p class="about__lead">
+            site2u.by — веб-направление компании
+            <a href="https://www.imc.by" target="_blank" rel="noopener" class="about__link">IMC Computers</a>.
+            Мы создаём лендинги и сайты услуг для малого и среднего бизнеса:
+            клиник, студий, кафе, салонов, сервисных компаний и агентств.
+          </p>
+          <p class="about__copy">
+            Мы работаем как веб-направление IMC Computers: с понятными условиями, с вниманием и зрелым подходом к каждому проекту — без потока однотипных шаблонов.
+          </p>
+          <p class="about__copy">
+            Наш фокус — не декоративный дизайн сам по себе, а сайт, который помогает бизнесу выглядеть понятно и профессионально, объясняет суть услуги и работает на поток обращений из поиска и рекламы.
+          </p>
+        </div>
+        <aside class="about__principles" aria-label="Как строим работу">
+          <p class="about__principle">Согласуем задачи, объём и этапы работы без размытых обещаний.</p>
+          <p class="about__principle">После каждого этапа показываем результат и согласуем правки.</p>
+          <p class="about__principle">При необходимости подключаем дизайнера.</p>
+          <p class="about__principle">После запуска остаёмся на связи как подрядчик и консультируем по сайту.</p>
+        </aside>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ADVANTAGES — Наши преимущества
+     Используем секцию pricing как основу — структура та же
+════════════════════════════════════════════════════════════ -->
+<section class="advantages" id="advantages" aria-labelledby="advantages-title">
+  <header class="advantages__header">
+    <h2 class="advantages__title" id="advantages-title">
+      Что входит в разработку сайта
+    </h2>
+
+    <p class="advantages__lead">
+      Каждый сайт включает невидимые слои, которые помогают ему находиться в поиске,
+      быстро загружаться, собирать заявки и оставаться удобным в управлении после запуска.
+    </p>
+  </header>
+
+  <div class="advantages__infrastructure" aria-label="Инфраструктура сайта">
+    <div class="advantages__spine" aria-hidden="true">
+      <span class="advantages__spine-label"></span>
+    </div>
+
+    <ol class="advantages__layers">
+      <li class="advantages__layer advantages__layer--left advantages__layer--search">
+        <article class="advantages__layer-body">
+          <header class="advantages__layer-header">
+            <h3 class="advantages__layer-title">Видимость в поиске</h3>
+            <p class="advantages__layer-description">
+              Сайт подготовлен так, чтобы поисковые системы могли корректно читать,
+              индексировать и понимать его структуру.
+            </p>
+          </header>
+
+          <ul class="advantages__feature-list" aria-label="Что входит в видимость в поиске">
+            <li class="advantages__feature">Видимость в Google и Яндексе</li>
+            <li class="advantages__feature">Контент, который видят поисковые системы </li>
+            <li class="advantages__feature">Структурированные данные для поиска и AI-сервисов (Schema.org)</li>
+            <li class="advantages__feature">Карта сайта для индексации</li>
+          </ul>
+        </article>
+      </li>
+
+      <li class="advantages__layer advantages__layer--right advantages__layer--performance">
+        <article class="advantages__layer-body">
+          <header class="advantages__layer-header">
+            <h3 class="advantages__layer-title">Производительность сайта</h3>
+            <p class="advantages__layer-description">
+              Сайт оптимизирован для быстрой загрузки, стабильной работы и доверия
+              с первого посещения.
+            </p>
+          </header>
+
+          <ul class="advantages__feature-list" aria-label="Что входит в техническую скорость">
+            <li class="advantages__feature">Быстрая загрузка</li>
+            <li class="advantages__feature">Высокие показатели скорости (PageSpeed)</li>
+            <li class="advantages__feature">Защищённое соединение (HTTPS)</li>
+            <li class="advantages__feature">Современные технологии вместо устаревших шаблонов</li>
+          </ul>
+        </article>
+      </li>
+
+      <li class="advantages__layer advantages__layer--left advantages__layer--management">
+        <article class="advantages__layer-body">
+          <header class="advantages__layer-header">
+            <h3 class="advantages__layer-title">Управление контентом</h3>
+            <p class="advantages__layer-description">
+              Контент, заявки и статистика остаются под вашим контролем после запуска.
+            </p>
+          </header>
+
+          <ul class="advantages__feature-list" aria-label="Что входит в управление контентом">
+            <li class="advantages__feature">Управление текстами и фото без помощи разработчика (CMS)</li>
+            <li class="advantages__feature">Подключение аналитики</li>
+            <li class="advantages__feature">Отслеживание заявок</li>
+            <li class="advantages__feature">Простое обновление контента</li>
+          </ul>
+        </article>
+      </li>
+    </ol>
+  </div>
+
+  <footer class="advantages__footer">
+    <p class="advantages__closing">
+      Сайт остаётся рабочим инструментом — и продолжает приносить пользу бизнесу после запуска.
+    </p>
+  </footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HOW WE WORK — architectural process register
+════════════════════════════════════════════════════════════ -->
+<section class="work" id="how" aria-labelledby="work-title">
+  <div class="work__container">
+    <header class="work__header">
+      <h2 class="work__title" id="work-title">
+        Как мы создаём сайты — от идеи до запуска
+      </h2>
+      <p class="work__lead">
+        Проект проходит через понятные этапы: структура, разработка и передача. После каждого этапа — результат, а не обещание.
+      </p>
+    </header>
+
+    <div class="work__register" aria-label="Website production stages">
+      <ol class="work__sequence">
+        <li class="work__step work__step--wide">
+          <article class="work__panel">
+            <div class="work__index" aria-hidden="true">01</div>
+            <div class="work__body">
+              <h3 class="work__step-title">Обсуждение</h3>
+              <ul class="work__points">
+                <li class="work__point">Обсуждаем проект и цели бизнеса.</li>
+                <li class="work__point">Определяем структуру сайта, иерархию страниц.</li>
+                <li class="work__point">Договариваемся о сроках и бюджете.</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+
+        <li class="work__step work__step--offset">
+          <article class="work__panel">
+            <div class="work__index" aria-hidden="true">02</div>
+            <div class="work__body">
+              <h3 class="work__step-title">Прототип и дизайн</h3>
+              <ul class="work__points">
+                <li class="work__point">Работаем с готовым макетом или создаём дизайн для вас
+                </li>
+                <li class="work__point">Все решения по дизайну согласуются до начала разработки
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+
+        <li class="work__step work__step--wide work__step--development">
+          <article class="work__panel">
+            <div class="work__index" aria-hidden="true">03</div>
+            <div class="work__body">
+              <h3 class="work__step-title">Разработка</h3>
+              <ul class="work__points">
+                <li class="work__point">Реализуем сайт и подключаем необходимые сервисы</li>
+                <li class="work__point">При необходимости подключаем CMS, аналитику и SEO </li>
+                <li class="work__point">Проверяем работу сайта в современных браузерах и на разных устройствах.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+
+        <li class="work__step work__step--offset work__step--launch">
+          <article class="work__panel">
+            <div class="work__index" aria-hidden="true">04</div>
+            <div class="work__body">
+              <h3 class="work__step-title">Запуск</h3>
+              <ul class="work__points">
+                <li class="work__point">При необходимости помогаем разместить сайт на хостинге
+                </li>
+                <li class="work__point">Настраиваем домен и защищённое соединение (HTTPS)
+                </li>
+                <li class="work__point">Передаём проект и остаёмся на связи после запуска</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="configurator section--padded">
+
+  <div class="configurator__container">
+
+    <header class="configurator__header">
+      <h2 class="configurator__title">
+        Обсудим ваш проект
+      </h2>
+
+      <p class="configurator__lead">
+        Ответьте на пару вопросов о вашем проекте — или просто оставьте контакты, и мы свяжемся с вами.      </p>
+    </header>
+
+    <div class="configurator__stage">
+
+      <div
+          class="configurator__card"
+          data-question-card
+      ></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACTS — полная секция с формой и EmailJS
+     Заменяет твою секцию contacts целиком
+════════════════════════════════════════════════════════════ -->
+<!-- MODAL — форма из конфигуратора -->
+<div class="cfg-modal" id="cfgModal" role="dialog" aria-modal="true" aria-label="Оставить заявку">
+  <div class="cfg-modal__overlay" id="cfgModalOverlay"></div>
+  <div class="cfg-modal__window">
+
+    <button class="cfg-modal__close" id="cfgModalClose" aria-label="Закрыть">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <line x1="1" y1="1" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="17" y1="1" x2="1" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Используем те же классы что и в секции contacts -->
+    <div class="contacts__form-card">
+
+      <h3 class="contacts__form-title">Оставить заявку</h3>
+
+      <!-- Итог конфигуратора показывается над формой -->
+      <div class="cfg-modal__summary" id="cfgModalSummary"></div>
+
+      <form class="contacts__form" id="modalContactForm" novalidate>
+
+        <input type="hidden" id="modal-cfg-result" name="cfg_result" value="">
+
+        <div class="contacts__field">
+          <input type="text" id="modal-name" name="from_name"
+                 class="contacts__input" placeholder=" " required autocomplete="name"/>
+          <label for="modal-name">Ваше имя *</label>
+        </div>
+
+        <div class="contacts__field">
+          <input type="tel" id="modal-phone" name="from_phone"
+                 class="contacts__input" placeholder=" " required autocomplete="tel"/>
+          <label for="modal-phone">Телефон *</label>
+        </div>
+
+        <div class="contacts__field">
+          <textarea id="modal-message" name="message"
+                    class="contacts__input contacts__textarea" placeholder=" " rows="3"></textarea>
+          <label for="modal-message">Комментарий</label>
+        </div>
+
+        <button type="submit" class="contacts__submit" id="modalSubmit">
+          Отправить заявку
+        </button>
+
+        <p class="contacts__status" id="modalStatus" aria-live="polite"></p>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<section class="contacts" id="contacts">
+
+  <!-- Левая колонка: info + форма -->
+  <div class="contacts__wrap">
+
+    <div class="contacts__info">
+      <div class="contacts__content">
+        <h2 class="contacts__title">Свяжитесь с нами</h2>
+
+        <div class="contacts__group">
+          <a href="tel:+375000000000" class="contacts__link">+375 (29) 619-52-65</a>
+          <a href="mailto:hello@site2u.by" class="contacts__link">hello@site2u.by</a>
+        </div>
+
+        <p class="contacts__address">Офис в Минске, работаем удалённо по всей Беларуси</p>
+
+        <div class="contacts__socials">
+          <a href="#" class="contacts__social">
+            <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+
+              <path
+                  d="M21.6 3.8L18.2 20.1C17.9 21.3 17.2 21.6 16.2 21L11.7 17.7L9.5 19.8C9.2 20.1 9 20.4 8.4 20.4L8.7 15.7L17.4 7.8C17.8 7.4 17.5 7.2 17 7.6L6.3 14.3L1.7 12.8C0.7 12.5 0.7 11.8 1.9 11.3L20.1 4.3C21 4 21.8 4.5 21.6 3.8Z"
+                  fill="currentColor"/>
+
+            </svg>
+            <span>Telegram</span>
+          </a>
+          <a href="#" class="contacts__social">
+            <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+
+              <path
+                  d="M18.9 2.8C16.5 1.2 7.5 1.2 5.1 2.8C2.4 4.7 2.2 8.4 2.5 11.2C2.8 14 4.5 16 6.7 17.3L6.2 21L10 18.8C12.5 19.2 17.8 19 19.2 16.8C20.8 14.2 21.5 4.5 18.9 2.8Z"
+                  fill="currentColor"/>
+
+              <path
+                  d="M8 8C9.5 11 11.5 13 15 14"
+                  stroke="#0b0e13"
+                  stroke-width="1.8"
+                  stroke-linecap="round"/>
+
+            </svg>
+            <span>Viber</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Форма -->
+    <div class="contacts__form-wrap">
+      <div class="contacts__form-inner">
+        <div class="contacts__form-card">
+
+          <h3 class="contacts__form-title">Оставить заявку</h3>
+
+          <form class="contacts__form" id="contactForm" novalidate>
+
+            <!-- Скрытое поле: результат конфигуратора -->
+            <!-- Заполняется автоматически если клиент прошёл конфигуратор -->
+            <input
+                type="hidden"
+                id="cfg-result-hidden"
+                name="cfg_result"
+                value=""
+            />
+
+            <div class="contacts__field">
+              <input
+                  type="text"
+                  id="form-name"
+                  name="from_name"
+                  class="contacts__input"
+                  placeholder=" "
+                  required
+                  autocomplete="name"
+              />
+              <label for="form-name">Ваше имя *</label>
+            </div>
+
+            <div class="contacts__field">
+              <input
+                  type="tel"
+                  id="form-phone"
+                  name="from_phone"
+                  class="contacts__input"
+                  placeholder=" "
+                  required
+                  autocomplete="tel"
+              />
+              <label for="form-phone">Телефон *</label>
+            </div>
+
+            <div class="contacts__field">
+              <textarea
+                  id="form-message"
+                  name="message"
+                  class="contacts__input contacts__textarea"
+                  placeholder=" "
+                  rows="4"
+              ></textarea>
+              <label for="form-message">Кратко о проекте</label>
+            </div>
+
+            <button type="submit" class="contacts__submit" id="formSubmit">
+              Отправить заявку
+            </button>
+
+            <p class="contacts__status" id="formStatus" aria-live="polite"></p>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Правая колонка: карта -->
+  <div class="contacts__map">
+
+    <div class="contacts__map-overlay">
+      <div class="contacts__map-hint">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span>г. Минск, пр. Независимости, д. 68-2, к.108</span>
+      </div>
+    </div>
+
+    <a href="https://yandex.by/maps/?rtext=~53.921621,27.600243&rtt=auto"
+       target="_blank" rel="noopener" class="contacts__map-route">
+      Построить маршрут
+    </a>
+
+    <iframe
+        data-src="https://yandex.ru/map-widget/v1/?ll=27.600281%2C53.921440&z=17&pt=27.600243,53.921621,pm2orgm"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        allowfullscreen="true"
+        loading="lazy"
+        class="js-lazy-iframe">
+    </iframe>
+
+  </div>
+
+</section>
+<footer class="site-footer">
+  <p>© 2026 site2u.by — IMC COMPUTERS LTD</p>
+  <p>Разработка сайтов для бизнеса</p>
+</footer>
+
+<script type="module" src="script/config.js"></script>
+<script type="module" src="script/contact-form.js"></script>
+<script type="module" src="script/configurator.js"></script>
+<script type="module" src="script/hero-motion.js"></script>
+
+</body>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "site2u.by",
+    "alternateName": "SITE2U",
+    "url": "https://site2u.by",
+    "logo": "https://site2u.by/logo.png",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "IMC Computers",
+      "url": "https://www.imc.by",
+      "foundingDate": "2001"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "пр. Независимости, д. 68-2, к.108",
+      "addressLocality": "Минск",
+      "addressCountry": "BY"
+    },
+    "telephone": "+375000000000",
+    "email": "hello@site2u.by",
+    "sameAs": [
+      "https://www.imc.by"
+    ]
+  }
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "site2u.by",
+    "url": "https://site2u.by",
+    "inLanguage": "ru-BY"
+  }
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Разработка лендинга",
+    "provider": {
+      "@type": "Organization",
+      "name": "site2u.by"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Беларусь"
+    },
+    "description": "Создание лендингов для малого бизнеса: адаптивный дизайн, форма заявки, базовая SEO-подготовка."
+  }
+</script>
+</html>
